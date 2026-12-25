@@ -39,7 +39,7 @@ defaults:
       path: ""
       type: "books"
     values:
-      layout: "novel_index"
+      layout: "book_index"
   - scope:
       path: ""
       type: "chapters"
