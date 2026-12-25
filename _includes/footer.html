@@ -1,0 +1,17 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <strong>{{ site.title | default: "Martinsite" }}</strong>
+      <p class="footer-note">
+        {{ site.description | default: "Website cá nhân tĩnh chạy trên GitHub Pages." }}
+      </p>
+    </div>
+
+    <div class="footer-links">
+      {% if page.url != '/' %}
+        <a href="{{ '/' | relative_url }}">← Về trang chủ</a>
+      {% endif %}
+      <a href="{{ '/about/' | relative_url }}">Giới thiệu / Liên hệ</a>
+    </div>
+  </div>
+</footer>
