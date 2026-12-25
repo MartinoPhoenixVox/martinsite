@@ -20,19 +20,32 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"
           bundler-cache: true
+
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v5
+
       - name: Build with Jekyll
         run: bundle exec jekyll build --destination ./_site --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
+
+      - name: Verify generated website
+        run: |
+          test -f _site/index.html || (echo "Jekyll did not generate _site/index.html" && exit 1)
+          test -f _site/assets/css/style.css || (echo "CSS missing from generated _site/assets/css/style.css" && exit 1)
+          echo "Build output verified: homepage and stylesheet are present."
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
 
   deploy:
     environment:
