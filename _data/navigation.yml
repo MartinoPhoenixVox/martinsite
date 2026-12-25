@@ -1,0 +1,16 @@
+- name: Trang chủ
+  url: /
+- name: Bài viết
+  url: /blog/
+- name: Video
+  url: /videos/
+- name: Sách
+  url: /books/
+- name: Manga
+  url: /manga/
+- name: Portfolio
+  url: /portfolio/
+- name: Dự án
+  url: /projects/
+- name: Giới thiệu
+  url: /about/
