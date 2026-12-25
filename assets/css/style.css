@@ -282,3 +282,98 @@ summary:focus-visible {
     padding: 0.65rem 0.9rem;
   }
 }
+
+.hero {
+  background: linear-gradient(135deg, rgba(255, 217, 230, 0.55), rgba(239, 230, 255, 0.65));
+  padding: 2rem 1.5rem;
+}
+
+.hero-title {
+  margin: 0.65rem 0 0.5rem;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.15;
+}
+
+.hero-lead {
+  max-width: 62ch;
+  margin: 0 0 1.25rem;
+  color: var(--ink-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn-soft {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--pink-mid);
+}
+
+.btn-soft:hover {
+  background: var(--pink-soft);
+}
+
+.home-section {
+  margin-top: 2rem;
+}
+
+.home-section h2 {
+  margin: 0 0 0.9rem;
+  font-size: 1.35rem;
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.hub-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--pink-accent);
+}
+
+.hub-card span {
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+}
+
+.latest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.clean-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.clean-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.meta-date,
+.muted {
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
