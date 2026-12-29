@@ -11,6 +11,13 @@ back_label: Trang chủ
   <p class="muted">Chọn một tác phẩm để xem giới thiệu và mục lục chương.</p>
 </section>
 
+<div class="filter-bar" role="group" aria-label="Lọc theo trạng thái">
+  <button type="button" class="btn btn-soft shelf-btn is-active" data-status="all">Tất cả</button>
+  <button type="button" class="btn btn-soft shelf-btn" data-status="Đang cập nhật">Đang cập nhật</button>
+  <button type="button" class="btn btn-soft shelf-btn" data-status="Đang thực hiện">Đang thực hiện</button>
+  <button type="button" class="btn btn-soft shelf-btn" data-status="Hoàn thành">Hoàn thành</button>
+</div>
+
 {% if site.books.size > 0 %}
   <div class="book-grid">
     {% for book in site.books %}
