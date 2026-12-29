@@ -1,7 +1,13 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand-mark" href="{{ '/' | relative_url }}">
-      <span class="sakura-badge" aria-hidden="true">✿</span>
+      <img
+        class="brand-logo"
+        src="{{ '/assets/img/logo-martinsite.webp' | relative_url }}"
+        alt="Logo {{ site.title | default: 'Martinsite' }}"
+        width="40"
+        height="40"
+      >
       <span class="brand-wordmark">{{ site.title | default: "Martinsite" }}</span>
     </a>
 
