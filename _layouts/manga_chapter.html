@@ -2,7 +2,8 @@
 layout: default
 ---
 
-{% assign manga_obj = site.manga | where: "slug", page.manga | first %}
+{% assign all_manga = site.manga | default: empty %}
+{% assign manga_obj = all_manga | where: "slug", page.manga | first %}
 {% unless manga_obj %}
   {% for m in site.manga %}
     {% assign m_slug = m.path | split: "/" | last | remove: ".md" %}
