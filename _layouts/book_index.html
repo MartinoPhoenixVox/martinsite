@@ -32,7 +32,7 @@ layout: default
 </section>
 
 <section class="home-section card">
-  <h2>Mục lục chương</h2>
+  <h2>Mục lục chương</h2><p class="muted">Debug tổng chapters: {{ site.chapters.size }}</p>
   {% if book_chapters.size > 0 %}
     <ol class="chapter-list">
       {% for ch in book_chapters %}
