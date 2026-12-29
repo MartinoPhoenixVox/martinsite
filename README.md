@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/MartinoPhoenixVox/martinsite/main/assets/img/github-banner.webp" alt="Martinsite Banner" width="100%" />
+  <img src="https://raw.githubusercontent.com/MartinoPhoenixVox/martinsite/main/assets/img/martinsite-banner.webp" alt="Martinsite Banner" width="100%" />
 </p>
 
 <p align="center">
