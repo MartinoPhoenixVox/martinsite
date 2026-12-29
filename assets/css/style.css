@@ -753,3 +753,30 @@ summary:focus-visible {
   font-size: 0.85rem;
   flex-shrink: 0;
 }
+
+.search-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+@media (min-width: 680px) {
+  .search-controls {
+    grid-template-columns: minmax(0, 1fr) 220px;
+  }
+}
+
+.search-controls input,
+.search-controls select {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-cream);
+  color: var(--ink);
+  font: inherit;
+}
+
+.search-count {
+  margin: 1rem 0 0.75rem;
+}
