@@ -1,0 +1,64 @@
+---
+layout: default
+---
+
+{% assign book_obj = site.books | where: "slug", page.book | first %}
+{% unless book_obj %}
+  {% for b in site.books %}
+    {% assign b_slug = b.path | split: "/" | last | remove: ".md" %}
+    {% if b_slug == page.book %}
+      {% assign book_obj = b %}
+    {% endif %}
+  {% endfor %}
+{% endunless %}
+
+{% assign book_chapters = site.chapters | where: "book", page.book | sort: "order" %}
+{% assign prev_ch = nil %}
+{% assign next_ch = nil %}
+{% assign found_current = false %}
+
+{% for ch in book_chapters %}
+  {% if ch.url == page.url %}
+    {% assign found_current = true %}
+  {% elsif found_current == false %}
+    {% assign prev_ch = ch %}
+  {% elsif next_ch == nil %}
+    {% assign next_ch = ch %}
+  {% endif %}
+{% endfor %}
+
+<article class="card reader-body">
+  <header class="chapter-head">
+    {% if book_obj %}
+      <p class="chapter-book-link">
+        <a href="{{ book_obj.url | relative_url }}">← Mục lục: {{ book_obj.title }}</a>
+      </p>
+    {% endif %}
+    <h1>{{ page.title }}</h1>
+    {% if page.date %}
+      <p class="meta-date">Cập nhật: {{ page.date | date: "%d/%m/%Y" }}</p>
+    {% endif %}
+  </header>
+
+  <div class="chapter-content">
+    {{ content }}
+  </div>
+
+  <nav class="pager-nav" aria-label="Điều hướng chương">
+    {% if prev_ch %}
+      <a class="btn btn-soft" href="{{ prev_ch.url | relative_url }}">← {{ prev_ch.title }}</a>
+    {% else %}
+      <span></span>
+    {% endif %}
+
+    {% if book_obj %}
+      <a class="btn btn-soft" href="{{ book_obj.url | relative_url }}">Mục lục</a>
+    {% endif %}
+
+    {% if next_ch %}
+      <a class="btn btn-soft" href="{{ next_ch.url | relative_url }}">{{ next_ch.title }} →</a>
+    {% else %}
+      <span></span>
+    {% endif %}
+  </nav>
+</article>
