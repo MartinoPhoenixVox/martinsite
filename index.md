@@ -4,15 +4,24 @@ title: Trang chủ
 description: Giới thiệu Martinsite — blog, video, khu vực đọc sách/tiểu thuyết và manga, portfolio cùng các dự án cá nhân.
 ---
 
-<section class="hero card">
-  <span class="pill-badge">✿ Pastel Sakura · Martinsite</span>
-  <h1 class="hero-title">{{ site.title | default: "Martinsite" }}</h1>
-  <p class="hero-lead">
-    Không gian cá nhân lưu trữ bài viết, video tuyển chọn, truyện chữ/sách, manga, portfolio và các dự án phần mềm/game.
-  </p>
-  <div class="hero-actions">
-    <a class="btn" href="{{ '/portfolio/' | relative_url }}">Xem Portfolio</a>
-    <a class="btn btn-soft" href="{{ '/projects/' | relative_url }}">Khám phá Dự án</a>
+<section class="hero card hero-with-logo">
+  <img
+    class="hero-logo"
+    src="{{ '/assets/img/logo-martinsite.webp' | relative_url }}"
+    alt="Logo Martinsite"
+    width="120"
+    height="120"
+  >
+  <div class="hero-content">
+    <span class="pill-badge">✿ Pastel Sakura · Martinsite</span>
+    <h1 class="hero-title">{{ site.title | default: "Martinsite" }}</h1>
+    <p class="hero-lead">
+      Không gian cá nhân lưu trữ bài viết, video tuyển chọn, truyện chữ/sách, manga, portfolio và các dự án phần mềm/game.
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href="{{ '/portfolio/' | relative_url }}">Xem Portfolio</a>
+      <a class="btn btn-soft" href="{{ '/projects/' | relative_url }}">Khám phá Dự án</a>
+    </div>
   </div>
 </section>
 
