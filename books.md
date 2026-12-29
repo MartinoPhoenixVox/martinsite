@@ -1,0 +1,42 @@
+---
+layout: default
+title: Sách
+description: Danh sách sách và tiểu thuyết dài kỳ trên Martinsite.
+back_url: /
+back_label: Trang chủ
+---
+
+<section class="page-head">
+  <h1>Sách / Tiểu thuyết</h1>
+  <p class="muted">Chọn một tác phẩm để xem giới thiệu và mục lục chương.</p>
+</section>
+
+{% if site.books.size > 0 %}
+  <div class="book-grid">
+    {% for book in site.books %}
+      <article class="card book-card">
+        {% if book.cover %}
+          <a href="{{ book.url | relative_url }}">
+            <img
+              class="book-cover"
+              src="{{ book.cover | relative_url }}"
+              alt="Bìa {{ book.title }}"
+              loading="lazy"
+            >
+          </a>
+        {% endif %}
+        <div class="book-body">
+          {% if book.status %}
+            <span class="pill-badge">{{ book.status }}</span>
+          {% endif %}
+          <h2><a href="{{ book.url | relative_url }}">{{ book.title }}</a></h2>
+          <p>{{ book.description }}</p>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card">
+    <p class="muted">Chưa có tác phẩm nào trong thư mục <code>_books/</code>.</p>
+  </div>
+{% endif %}
