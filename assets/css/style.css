@@ -441,6 +441,25 @@ summary:focus-visible {
   gap: 0.5rem;
   margin-top: 0.85rem;
 }
+/* Bố cục trang Video: video nổi bật rộng rãi, giống rạp/player */
+.video-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.video-featured {
+  padding: 0;
+  overflow: hidden;
+}
+
+.video-featured .video-embed {
+  border-radius: 0;
+}
+
+.video-featured .video-body {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
 
 .video-grid {
   display: grid;
@@ -457,22 +476,28 @@ summary:focus-visible {
 .video-card {
   width: 100%;
   min-width: 0;
+  padding: 0;
+  overflow: hidden;
 }
 
+.video-card .video-body {
+  padding: 1rem 1.15rem 1.25rem;
+}
+
+/* Khung 16:9 chuẩn, chống co iframe trong CSS Grid */
 .video-embed {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--lavender);
+  background: #1b1318;
 }
 
 .video-embed iframe {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
   border: 0;
   display: block;
 }
