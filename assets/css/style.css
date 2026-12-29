@@ -675,3 +675,23 @@ summary:focus-visible {
   flex: 1 1 320px;
   min-width: 0;
 }
+
+:root[data-theme="dark"] {
+  --bg-cream: #181116;
+  --surface: #241921;
+  --pink-soft: #4a2738;
+  --pink-mid: #7d3e5d;
+  --pink-accent: #ff8fb8;
+  --lavender: #2d2340;
+  --ink: #f9eef4;
+  --ink-muted: #cbb4c2;
+  --border: #472c3c;
+}
+
+:root[data-theme="dark"] .btn {
+  color: #1b0e15;
+}
+
+:root[data-theme="dark"] .btn-soft {
+  color: var(--ink);
+}
