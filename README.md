@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/MartinoPhoenixVox/martinsite/main/assets/img/github-banner.webp" alt="Martinsite Banner" width="100%" />
+</p>
+
 <div align="center">
 
 <img src="https://raw.githubusercontent.com/MartinoPhoenixVox/martinsite/main/assets/img/logo-martinsite.webp" alt="Logo Martinsite" width="112" />
