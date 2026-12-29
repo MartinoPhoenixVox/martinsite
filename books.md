@@ -47,3 +47,21 @@ back_label: Trang chủ
     <p class="muted">Chưa có tác phẩm nào trong thư mục <code>_books/</code>.</p>
   </div>
 {% endif %}
+
+<script>
+  (function () {
+    var btns = document.querySelectorAll(".shelf-btn");
+    var cards = document.querySelectorAll(".book-card");
+    if (!btns.length || !cards.length) return;
+
+    btns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var status = btn.dataset.status;
+        btns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        cards.forEach(function (card) {
+          card.hidden = !(status === "all" || card.dataset.status === status);
+        });
+      });
+    });
+  })();
+</script>
