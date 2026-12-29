@@ -1,0 +1,80 @@
+---
+layout: default
+---
+
+{% assign manga_obj = site.manga | where: "slug", page.manga | first %}
+{% unless manga_obj %}
+  {% for m in site.manga %}
+    {% assign m_slug = m.path | split: "/" | last | remove: ".md" %}
+    {% if m_slug == page.manga %}
+      {% assign manga_obj = m %}
+    {% endif %}
+  {% endfor %}
+{% endunless %}
+
+{% assign chapters_list = site.manga_chapters | where: "manga", page.manga | sort: "order" %}
+{% assign prev_ch = nil %}
+{% assign next_ch = nil %}
+{% assign found_current = false %}
+
+{% for ch in chapters_list %}
+  {% if ch.url == page.url %}
+    {% assign found_current = true %}
+  {% elsif found_current == false %}
+    {% assign prev_ch = ch %}
+  {% elsif next_ch == nil %}
+    {% assign next_ch = ch %}
+  {% endif %}
+{% endfor %}
+
+<article class="card manga-reader">
+  <header class="chapter-head">
+    {% if manga_obj %}
+      <p class="chapter-book-link">
+        <a href="{{ manga_obj.url | relative_url }}">← Danh sách chương: {{ manga_obj.title }}</a>
+      </p>
+    {% endif %}
+    <h1>{{ page.title }}</h1>
+    {% if page.date %}
+      <p class="meta-date">Cập nhật: {{ page.date | date: "%d/%m/%Y" }}</p>
+    {% endif %}
+  </header>
+
+  <div class="manga-pages">
+    {% if page.pages and page.pages.size > 0 %}
+      {% for img_path in page.pages %}
+        <img
+          src="{{ img_path | relative_url }}"
+          alt="{{ page.title }} — trang {{ forloop.index }}"
+          loading="lazy"
+        >
+      {% endfor %}
+    {% else %}
+      <p class="muted">Chưa có ảnh trang nào trong danh sách <code>pages</code>.</p>
+    {% endif %}
+  </div>
+
+  {% if content != "" %}
+    <div class="reader-body">
+      {{ content }}
+    </div>
+  {% endif %}
+
+  <nav class="pager-nav" aria-label="Điều hướng chương manga">
+    {% if prev_ch %}
+      <a class="btn btn-soft" href="{{ prev_ch.url | relative_url }}">← {{ prev_ch.title }}</a>
+    {% else %}
+      <span></span>
+    {% endif %}
+
+    {% if manga_obj %}
+      <a class="btn btn-soft" href="{{ manga_obj.url | relative_url }}">Mục lục</a>
+    {% endif %}
+
+    {% if next_ch %}
+      <a class="btn btn-soft" href="{{ next_ch.url | relative_url }}">{{ next_ch.title }} →</a>
+    {% else %}
+      <span></span>
+    {% endif %}
+  </nav>
+</article>
