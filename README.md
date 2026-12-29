@@ -2,6 +2,16 @@
   <img src="https://raw.githubusercontent.com/MartinoPhoenixVox/martinsite/main/assets/img/github-banner.webp" alt="Martinsite Banner" width="100%" />
 </p>
 
+<p align="center">
+  <strong>Không gian cá nhân pastel sakura trên GitHub Pages</strong> — nơi lưu giữ bài viết, video &amp; playlist, sách, manga, portfolio và dự án của <code>MartinoPhoenixVox</code>.
+</p>
+
+<p align="center">
+  <a href="https://martinophoenixvox.github.io/martinsite/">🌸 Mở Website Martinsite</a> ·
+  <a href="https://martinophoenixvox.github.io/martinsite/search/">🔎 Tìm kiếm</a> ·
+  <a href="https://github.com/MartinoPhoenixVox/martinsite/actions">⚙️ Actions</a>
+</p>
+
 <div align="center">
 
 <img src="https://raw.githubusercontent.com/MartinoPhoenixVox/martinsite/main/assets/img/logo-martinsite.webp" alt="Logo Martinsite" width="112" />
