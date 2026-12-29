@@ -24,6 +24,9 @@ collections:
   manga:
     output: true
     permalink: /manga/:name/
+  manga_chapters:
+    output: true
+    permalink: /manga-chapters/:name/
   projects:
     output: true
     permalink: /projects/:name/
