@@ -652,3 +652,26 @@ summary:focus-visible {
     max-width: 150px;
   }
 }
+
+.hero-with-logo {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.hero-logo {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  border-radius: 20px;
+  background: var(--surface);
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.hero-content {
+  flex: 1 1 320px;
+  min-width: 0;
+}
