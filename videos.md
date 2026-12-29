@@ -11,9 +11,33 @@ back_label: Trang chủ
   <p class="muted">Danh sách video và playlist YouTube được chọn (không tự phát khi mở trang).</p>
 </section>
 
+<div class="filter-bar" role="group" aria-label="Lọc theo loại video">
+  <button type="button" class="btn btn-soft video-type-btn is-active" data-type="all">Tất cả</button>
+  <button type="button" class="btn btn-soft video-type-btn" data-type="video">Video lẻ</button>
+  <button type="button" class="btn btn-soft video-type-btn" data-type="playlist">Playlist</button>
+</div>
+
+<script>
+  (function () {
+    var btns = document.querySelectorAll(".video-type-btn");
+    var targets = document.querySelectorAll("[data-filter-type]");
+    if (!btns.length || !targets.length) return;
+
+    btns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var type = btn.dataset.type;
+        btns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        targets.forEach(function (el) {
+          el.hidden = !(type === "all" || el.dataset.filterType === type);
+        });
+      });
+    });
+  })();
+</script>
+
 {% if site.data.videos and site.data.videos.size > 0 %}
   {% assign first_vid = site.data.videos.first %}
-  <div class="video-showcase">
+  <div class="video-showcase" data-filter-type="video">
     <article class="card video-featured">
       <div class="video-embed">
         <iframe
@@ -79,7 +103,7 @@ back_label: Trang chủ
   </div>
 {% endif %}
 
-<section class="home-section">
+<section class="home-section" data-filter-type="playlist">
   <h2>Playlist Video</h2>
   {% if site.data.playlists and site.data.playlists.size > 0 %}
     {% for pl in site.data.playlists %}
