@@ -21,7 +21,7 @@ back_label: Trang chủ
 {% if site.books.size > 0 %}
   <div class="book-grid">
     {% for book in site.books %}
-      <article class="card book-card">
+      <article class="card book-card" data-status="{{ book.status | default: '' | escape }}">
         {% if book.cover %}
           <a href="{{ book.url | relative_url }}">
             <img
