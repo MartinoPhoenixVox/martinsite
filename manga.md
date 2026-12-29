@@ -21,7 +21,7 @@ back_label: Trang chủ
 {% if site.manga.size > 0 %}
   <div class="book-grid">
     {% for item in site.manga %}
-      <article class="card book-card">
+      <article class="card book-card" data-status="{{ item.status | default: '' | escape }}">
         {% if item.cover %}
           <a href="{{ item.url | relative_url }}">
             <img
