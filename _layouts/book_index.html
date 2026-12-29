@@ -1,0 +1,50 @@
+---
+layout: default
+---
+
+{% assign book_slug = page.slug | default: page.path | split: "/" | last | remove: ".md" %}
+{% assign book_chapters = site.chapters | where: "book", book_slug | sort: "order" %}
+
+<section class="card book-hero">
+  {% if page.cover %}
+    <img
+      class="book-cover-lg"
+      src="{{ page.cover | relative_url }}"
+      alt="Bìa {{ page.title }}"
+    >
+  {% endif %}
+  <div>
+    {% if page.status %}
+      <span class="pill-badge">{{ page.status }}</span>
+    {% endif %}
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}
+      <p class="hero-lead">{{ page.description }}</p>
+    {% endif %}
+    <div class="book-meta">
+      {% if page.author %}<span>Tác giả: <strong>{{ page.author }}</strong></span>{% endif %}
+      <span>Số chương: <strong>{{ book_chapters.size }}</strong></span>
+    </div>
+    <div class="book-intro">
+      {{ content }}
+    </div>
+  </div>
+</section>
+
+<section class="home-section card">
+  <h2>Mục lục chương</h2>
+  {% if book_chapters.size > 0 %}
+    <ol class="chapter-list">
+      {% for ch in book_chapters %}
+        <li>
+          <a href="{{ ch.url | relative_url }}">{{ ch.title }}</a>
+          {% if ch.date %}
+            <small class="meta-date">{{ ch.date | date: "%d/%m/%Y" }}</small>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <p class="muted">Chưa có chương nào gắn <code>book: {{ book_slug }}</code> trong <code>_chapters/</code>.</p>
+  {% endif %}
+</section>
