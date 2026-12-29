@@ -13,8 +13,8 @@ items:
     role: Thiết kế & xây dựng
     summary: Website cá nhân tĩnh đa khu vực với nhận diện pastel sakura.
     image: ""
-    url: /
-    external: false
+    url: https://github.com/MartinoPhoenixVox/martinsite
+    external: true
   - title: Hoa Anh Đào Ký
     category: sang-tao
     role: Tác giả
