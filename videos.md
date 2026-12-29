@@ -79,17 +79,18 @@ back_label: Trang chủ
   </div>
 {% endif %}
 
-<!-- BẮT ĐẦU KHỐI PLAYLIST (đặt tách biệt sau khối video lẻ) -->
 <section class="home-section">
-  <h2>Playlist YouTube</h2>
+  <h2>Playlist Video</h2>
   {% if site.data.playlists and site.data.playlists.size > 0 %}
-    <div class="video-grid">
-      {% for pl in site.data.playlists %}
-        <article class="card video-card" data-type="playlist" data-category="{{ pl.category | default: 'chung' }}">
+    {% for pl in site.data.playlists %}
+      {% assign first_pl_vid = pl.videos.first %}
+      <article class="card playlist-player" data-playlist="{{ pl.id }}">
+        <div class="playlist-stage">
           <div class="video-embed">
             <iframe
-              src="https://www.youtube-nocookie.com/embed/videoseries?list={{ pl.id }}"
-              title="{{ pl.title | escape }}"
+              class="playlist-iframe"
+              src="https://www.youtube-nocookie.com/embed/{{ first_pl_vid.id }}"
+              title="{{ first_pl_vid.title | default: pl.title | escape }}"
               loading="lazy"
               allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen
@@ -98,22 +99,53 @@ back_label: Trang chủ
           <div class="video-body">
             <span class="pill-badge">Playlist</span>
             <h3>{{ pl.title }}</h3>
-            <p>{{ pl.description }}</p>
-            <div class="video-actions">
-              <a
-                class="btn btn-soft"
-                href="https://www.youtube.com/playlist?list={{ pl.id }}"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Mở Playlist trên YouTube ↗
-              </a>
-            </div>
+            <p class="playlist-current-title muted">Đang chọn: {{ first_pl_vid.title }}</p>
+            {% if pl.description %}<p>{{ pl.description }}</p>{% endif %}
           </div>
-        </article>
-      {% endfor %}
-    </div>
+        </div>
+
+        <ul class="playlist-items" aria-label="Danh sách video trong {{ pl.title | escape }}">
+          {% for v in pl.videos %}
+            <li>
+              <button
+                type="button"
+                class="playlist-item-btn{% if forloop.first %} is-active{% endif %}"
+                data-video-id="{{ v.id }}"
+                data-video-title="{{ v.title | escape }}"
+              >
+                <span class="pl-index">{{ forloop.index }}</span>
+                <span class="pl-title">{{ v.title }}</span>
+              </button>
+            </li>
+          {% endfor %}
+        </ul>
+      </article>
+    {% endfor %}
   {% else %}
     <p class="muted">Chưa có playlist nào trong <code>_data/playlists.yml</code>.</p>
   {% endif %}
 </section>
+
+<script>
+  (function () {
+    document.querySelectorAll(".playlist-player").forEach(function (box) {
+      var iframe = box.querySelector(".playlist-iframe");
+      var currentLabel = box.querySelector(".playlist-current-title");
+      var buttons = box.querySelectorAll(".playlist-item-btn");
+      if (!iframe || !buttons.length) return;
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.dataset.videoId;
+          var title = btn.dataset.videoTitle || "";
+          iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id);
+          iframe.title = title;
+          if (currentLabel) currentLabel.textContent = "Đang chọn: " + title;
+          buttons.forEach(function (b) {
+            b.classList.toggle("is-active", b === btn);
+          });
+        });
+      });
+    });
+  })();
+</script>
