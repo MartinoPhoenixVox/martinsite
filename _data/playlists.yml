@@ -2,7 +2,21 @@
   title: Playlist mẫu — Nhạc & Vlog
   description: Thay id bằng Playlist ID thật của YouTube (thường bắt đầu bằng PL...).
   category: vlog
+  videos:
+    - id: ID_VIDEO_1
+      title: Tập 1 — Mở đầu
+    - id: ID_VIDEO_2
+      title: Tập 2 — Hậu trường
+    - id: ID_VIDEO_3
+      title: Tập 3 — Tổng kết
 - id: PLyyyyyyyyyyyy
   title: Playlist mẫu — Devlog & Game
   description: Danh sách phát ghi lại quá trình làm dự án và prototype game.
   category: devlog
+  videos:
+    - id: ID_VIDEO_1
+      title: Tập 1 — Mở đầu
+    - id: ID_VIDEO_2
+      title: Tập 2 — Hậu trường
+    - id: ID_VIDEO_3
+      title: Tập 3 — Tổng kết
