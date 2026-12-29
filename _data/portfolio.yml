@@ -1,0 +1,38 @@
+profile:
+  name: MartinoPhoenixVox
+  tagline: Sáng tạo nội dung, viết truyện/manga và phát triển dự án phần mềm & game độc lập.
+  skills:
+    - Jekyll & GitHub Pages
+    - HTML / CSS / Liquid
+    - Kể chuyện & biên tập chương
+    - Thiết kế gameplay & prototype
+
+items:
+  - title: Martinsite
+    category: website
+    role: Thiết kế & xây dựng
+    summary: Website cá nhân tĩnh đa khu vực với nhận diện pastel sakura.
+    image: ""
+    url: /
+    external: false
+  - title: Hoa Anh Đào Ký
+    category: sang-tao
+    role: Tác giả
+    summary: Tiểu thuyết dài kỳ chia chương, tối ưu trải nghiệm đọc trên di động.
+    image: ""
+    url: /books/hoa-anh-dao-ky/
+    external: false
+  - title: Nhật Ký Sakura
+    category: sang-tao
+    role: Tác giả & biên tập
+    summary: Dự án manga trình bày theo trang dọc.
+    image: ""
+    url: /manga/mau-truyen-sakura/
+    external: false
+  - title: Prototype Game Mẫu
+    category: game
+    role: Game designer & lập trình
+    summary: Bản thử nghiệm gameplay 2D — cập nhật chi tiết tại khu vực Dự án.
+    image: ""
+    url: /projects/
+    external: false
