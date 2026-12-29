@@ -3,7 +3,8 @@ layout: default
 ---
 
 {% assign manga_slug = page.slug | default: page.path | split: "/" | last | remove: ".md" %}
-{% assign chapters_list = site.manga_chapters | where: "manga", manga_slug | sort: "order" %}
+{% assign all_manga_chapters = site.manga_chapters | default: empty %}
+{% assign chapters_list = all_manga_chapters | where: "manga", manga_slug | sort: "order" %}
 
 <section class="card book-hero">
   {% if page.cover %}
