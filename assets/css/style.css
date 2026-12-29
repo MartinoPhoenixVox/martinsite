@@ -501,3 +501,69 @@ summary:focus-visible {
   border: 0;
   display: block;
 }
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.15rem;
+}
+
+.book-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 760px) {
+  .book-hero {
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.book-cover,
+.book-cover-lg {
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  aspect-ratio: 3 / 4;
+}
+
+.book-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0.75rem 0 1rem;
+  color: var(--ink-muted);
+}
+
+.chapter-list {
+  padding-left: 1.25rem;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.chapter-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.chapter-head {
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.chapter-book-link a {
+  color: var(--pink-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.chapter-content p {
+  margin: 0 0 1.25em;
+  text-indent: 1.5em;
+}
