@@ -587,3 +587,52 @@ summary:focus-visible {
   height: auto;
   border-radius: 8px;
 }
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+}
+
+.filter-btn.is-active,
+.status-btn.is-active {
+  background: var(--pink-accent);
+  color: #ffffff;
+  border-color: var(--pink-accent);
+}
+
+.portfolio-grid,
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.project-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem 1.25rem;
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border-radius: 12px;
+  background: var(--bg-cream);
+  border: 1px solid var(--border);
+}
+
+.project-meta dt {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.project-meta dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
