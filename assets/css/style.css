@@ -695,3 +695,61 @@ summary:focus-visible {
 :root[data-theme="dark"] .btn-soft {
   color: var(--ink);
 }
+
+.playlist-player {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 860px) {
+  .playlist-player {
+    grid-template-columns: minmax(0, 2.2fr) minmax(240px, 1fr);
+    align-items: start;
+  }
+}
+
+.playlist-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.45rem;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.playlist-item-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-cream);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+}
+
+.playlist-item-btn:hover,
+.playlist-item-btn.is-active {
+  background: var(--pink-soft);
+  border-color: var(--pink-accent);
+  font-weight: 600;
+}
+
+.pl-index {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--surface);
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
