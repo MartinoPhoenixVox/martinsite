@@ -1,0 +1,88 @@
+---
+layout: null
+---
+[
+  {% assign first = true %}
+
+  {% for post in site.posts %}
+    {% unless first %},{% endunless %}{% assign first = false %}
+    {
+      "type": "post",
+      "label": "Bài viết",
+      "title": {{ post.title | jsonify }},
+      "summary": {{ post.description | default: post.excerpt | strip_html | truncate: 160 | jsonify }},
+      "category": {{ post.categories | join: ", " | jsonify }},
+      "status": "",
+      "url": {{ post.url | relative_url | jsonify }}
+    }
+  {% endfor %}
+
+  {% for book in site.books %}
+    {% unless first %},{% endunless %}{% assign first = false %}
+    {
+      "type": "book",
+      "label": "Sách",
+      "title": {{ book.title | jsonify }},
+      "summary": {{ book.description | jsonify }},
+      "category": "sách",
+      "status": {{ book.status | default: "" | jsonify }},
+      "url": {{ book.url | relative_url | jsonify }}
+    }
+  {% endfor %}
+
+  {% for m in site.manga %}
+    {% unless first %},{% endunless %}{% assign first = false %}
+    {
+      "type": "manga",
+      "label": "Manga",
+      "title": {{ m.title | jsonify }},
+      "summary": {{ m.description | jsonify }},
+      "category": "manga",
+      "status": {{ m.status | default: "" | jsonify }},
+      "url": {{ m.url | relative_url | jsonify }}
+    }
+  {% endfor %}
+
+  {% for proj in site.projects %}
+    {% unless first %},{% endunless %}{% assign first = false %}
+    {
+      "type": "project",
+      "label": "Dự án",
+      "title": {{ proj.title | jsonify }},
+      "summary": {{ proj.description | jsonify }},
+      "category": {{ proj.genre | default: "dự án" | jsonify }},
+      "status": {{ proj.status | default: "" | jsonify }},
+      "url": {{ proj.url | relative_url | jsonify }}
+    }
+  {% endfor %}
+
+  {% if site.data.videos %}
+    {% for vid in site.data.videos %}
+      {% unless first %},{% endunless %}{% assign first = false %}
+      {
+        "type": "video",
+        "label": "Video",
+        "title": {{ vid.title | jsonify }},
+        "summary": {{ vid.description | jsonify }},
+        "category": "video",
+        "status": "",
+        "url": {{ '/videos/' | relative_url | jsonify }}
+      }
+    {% endfor %}
+  {% endif %}
+
+  {% if site.data.playlists %}
+    {% for pl in site.data.playlists %}
+      {% unless first %},{% endunless %}{% assign first = false %}
+      {
+        "type": "playlist",
+        "label": "Playlist video",
+        "title": {{ pl.title | jsonify }},
+        "summary": {{ pl.description | jsonify }},
+        "category": {{ pl.category | default: "playlist" | jsonify }},
+        "status": "",
+        "url": {{ '/videos/' | relative_url | jsonify }}
+      }
+    {% endfor %}
+  {% endif %}
+]
