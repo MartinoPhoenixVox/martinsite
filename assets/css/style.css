@@ -801,3 +801,33 @@ summary:focus-visible {
   color: var(--ink);
   font: inherit;
 }
+
+.article-sticky-bar {
+  position: sticky;
+  top: 1rem;
+  z-index: 20;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+  pointer-events: none;
+}
+
+.article-sticky-bar .bookmark-btn {
+  pointer-events: auto;
+  box-shadow: 0 8px 24px rgba(52, 33, 44, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 640px) {
+  .article-sticky-bar {
+    top: auto;
+    bottom: 1rem;
+    margin-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-sticky-bar .bookmark-btn {
+    backdrop-filter: none;
+  }
+}
