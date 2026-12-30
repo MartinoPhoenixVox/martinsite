@@ -51,6 +51,32 @@
 
 ---
 
+## 🧠 Bảng nhớ nhanh: Muốn thêm gì thì bỏ vào đâu?
+
+| Muốn làm gì? | Tạo / sửa tệp ở đâu? | Nhớ gì cho khỏi xịt? |
+| :--- | :--- | :--- |
+| Viết bài blog | `_posts/YYYY-MM-DD-ten-bai.md` | Có `date`, `title`, `categories` |
+| Thêm video lẻ | `_data/videos.yml` | Chỉ lấy phần sau `v=` |
+| Thêm playlist | `_data/playlists.yml` | Lấy ID sau `list=PL...` hoặc mảng `videos` |
+| Thêm sách mới | `_books/ten-sach.md` | Có `status` để lọc ở `/books/` |
+| Viết chương sách | `_chapters/ten-chuong.md` | Nhớ đánh số thứ tự chương |
+| Thêm manga | `_manga/ten-truyen.md` | Có `cover` và `status` |
+| Thêm chương manga | `_manga_chapters/ten-chap.md` | Liệt kê mảng ảnh theo thứ tự đọc |
+| Thêm dự án | `_projects/ten-du-an.md` | Có `status`, `demo_url`, `repo_url` |
+| Đổi menu trên | `_data/navigation.yml` | Dùng đường dẫn bắt đầu bằng `/` |
+| Đổi màu / Dark mode | `assets/css/style.css` | Giữ biến `:root` và `[data-theme="dark"]` |
+
+---
+
+## ✅ Checklist trước khi bấm Commit
+
+1. **Đường dẫn nội bộ:** luôn dùng `relative_url` (vì site chạy dưới `/martinsite/`).
+2. **Tệp JSON tìm kiếm:** `assets/search-index.json` phải giữ `layout: null`.
+3. **Logo & banner:** kiểm tra tệp ảnh tồn tại đúng trong `assets/img/`.
+4. **Sau khi commit:** ngó tab **Actions** — đợi xanh rồi mới mở web kiểm tra.
+
+---
+
 ## 📝 Quy trình cập nhật nhanh
 
 1. Thêm file Markdown/YAML vào đúng thư mục ở bảng trên (không cần sửa layout).
