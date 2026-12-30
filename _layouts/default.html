@@ -52,6 +52,51 @@
         });
       })();
     </script>
+    <script>
+      (function () {
+        var KEY = "martinsite-bookmarks";
+    
+        function loadBM() {
+          try { return JSON.parse(localStorage.getItem(KEY) || "[]"); }
+          catch (e) { return []; }
+        }
+    
+        function saveBM(list) {
+          try { localStorage.setItem(KEY, JSON.stringify(list)); }
+          catch (e) {}
+        }
+    
+        function syncBtn(btn, list) {
+          var url = btn.dataset.bmUrl;
+          var saved = list.some(function (it) { return it.url === url; });
+          btn.classList.toggle("is-active", saved);
+          btn.setAttribute("aria-pressed", saved ? "true" : "false");
+          btn.textContent = saved ? "★ Đã lưu dấu trang" : "☆ Lưu dấu trang";
+        }
+    
+        document.querySelectorAll(".bookmark-btn").forEach(function (btn) {
+          syncBtn(btn, loadBM());
+          btn.addEventListener("click", function () {
+            var list = loadBM();
+            var url = btn.dataset.bmUrl;
+            var idx = list.findIndex(function (it) { return it.url === url; });
+    
+            if (idx >= 0) {
+              list.splice(idx, 1);
+            } else {
+              list.unshift({
+                url: url,
+                title: btn.dataset.bmTitle || url,
+                type: btn.dataset.bmType || "Trang",
+                savedAt: new Date().toLocaleDateString("vi-VN")
+              });
+            }
+            saveBM(list);
+            syncBtn(btn, list);
+          });
+        });
+      })();
+    </script>
   </body>
   <script>
     (function () {
