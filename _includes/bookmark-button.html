@@ -1,0 +1,10 @@
+<button
+  type="button"
+  class="btn btn-soft bookmark-btn"
+  data-bm-url="{{ page.url | relative_url }}"
+  data-bm-title="{{ page.title | escape }}"
+  data-bm-type="{{ include.type | default: 'Trang' | escape }}"
+  aria-pressed="false"
+>
+  ☆ Lưu dấu trang
+</button>
