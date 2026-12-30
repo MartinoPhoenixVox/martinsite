@@ -30,6 +30,10 @@ layout: default
     {% endif %}
   </header>
 
+  <div class="article-sticky-bar">
+    {% include bookmark-button.html type="Bài viết" %}
+  </div>
+
   <div class="post-content">
     {{ content }}
   </div>
@@ -50,5 +54,3 @@ layout: default
     {% endif %}
   </nav>
 </article>
-
-{% include bookmark-button.html type="Bài viết" %}
