@@ -16,3 +16,5 @@
   url: /about/
 - name: Tìm kiếm
   url: /search/
+- name: Dấu trang
+  url: /bookmarks/
