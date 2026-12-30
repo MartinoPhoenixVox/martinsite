@@ -41,6 +41,10 @@ layout: default
     {% endif %}
   </header>
 
+  <div class="article-sticky-bar">
+    {% include bookmark-button.html type="Manga" %}
+  </div>
+
   <div class="manga-pages">
     {% if page.pages and page.pages.size > 0 %}
       {% for img_path in page.pages %}
@@ -79,5 +83,3 @@ layout: default
     {% endif %}
   </nav>
 </article>
-
-{% include bookmark-button.html type="Manga" %}
