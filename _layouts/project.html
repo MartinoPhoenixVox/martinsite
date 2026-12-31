@@ -21,6 +21,13 @@ layout: default
     {% endif %}
   </header>
 
+  <div
+    class="auto-bookmark-target"
+    data-bm-url="{{ page.url | relative_url }}"
+    data-bm-title="{{ page.title | escape }}"
+    data-bm-type="Bài viết"
+  ></div>
+
   <dl class="project-meta">
     {% if page.role %}
       <div><dt>Vai trò</dt><dd>{{ page.role }}</dd></div>
