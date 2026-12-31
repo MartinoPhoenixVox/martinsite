@@ -41,6 +41,13 @@ layout: default
     {% endif %}
   </header>
 
+  <div
+    class="auto-bookmark-target"
+    data-bm-url="{{ page.url | relative_url }}"
+    data-bm-title="{{ page.title | escape }}"
+    data-bm-type="Manga"
+  ></div>
+
   <div class="manga-pages">
     {% if page.pages and page.pages.size > 0 %}
       {% for img_path in page.pages %}
