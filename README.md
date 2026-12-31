@@ -65,6 +65,44 @@
 | Thêm dự án | `_projects/ten-du-an.md` | Có `status`, `demo_url`, `repo_url` |
 | Đổi menu trên | `_data/navigation.yml` | Dùng đường dẫn bắt đầu bằng `/` |
 | Đổi màu / Dark mode | `assets/css/style.css` | Giữ biến `:root` và `[data-theme="dark"]` |
+| Tạo môn học mới | `_courses/ten-mon.md` | Có `course_id`, `subject`, `title` |
+| Thêm bài học mới | `_lessons/ma-so-ten-bai.md` | Khớp `course`, có `lesson_id`, `order`, `goal` |
+
+---
+
+## 📚 Cách thêm Môn học & Bài học cho chuẩn (đỡ quên)
+
+### 1. Thêm 1 môn học (`_courses/ten-mon.md`)
+```yaml
+---
+course_id: math        # Mã định danh dùng chung cho mọi bài thuộc môn này (VD: math, cs)
+subject: Toán          # Tên hiển thị trên badge & bộ lọc
+title: Môn Toán (15 bài)
+description: Mô tả ngắn về môn học.
+```
+
+---
+
+```yaml
+---
+course: math           # Phải khớp y hệt course_id ở môn học
+lesson_id: math-01     # Mã riêng của bài (dùng để lưu tiến độ & lịch ôn)
+subject: Toán
+order: 1               # Số thứ tự 1..15 (Toán) hoặc 1..5 (Tin học)
+title: "Bài 1: Tên bài học"
+goal: "Sau bài này bạn làm được gì?"
+recall_question: "Câu hỏi tự nhớ (chưa mở lại bài)?"
+recall_answer: "Ý chính để tự đối chiếu."
+exercises:
+  - level: "Dễ"
+    prompt: "Câu hỏi luyện tập?"
+    options: ["Đáp án A", "Đáp án B", "Đáp án C"]
+    answer_index: 0
+    explanation: "Vì sao đúng / sai."
+    fix_hint: "Gợi ý cách sửa nếu làm sai."
+---
+Nội dung ngắn gọn của bài học...
+```
 
 ---
 
