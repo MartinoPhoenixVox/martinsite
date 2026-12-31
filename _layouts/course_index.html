@@ -1,0 +1,42 @@
+---
+layout: default
+---
+
+<section class="page-head">
+  <span class="pill-badge">{{ page.subject | default: "Môn học" }}</span>
+  <h1>{{ page.title }}</h1>
+  <p class="muted">{{ page.description }}</p>
+</section>
+
+{% assign lessons = site.lessons | where: "course", page.course_id | sort: "order" %}
+{% if lessons.size > 0 %}
+  <div class="lesson-list">
+    {% for les in lessons %}
+      <article class="card lesson-row" data-lesson-id="{{ les.lesson_id }}">
+        <div>
+          <span class="pill-badge">Bài {{ les.order }}</span>
+          <span class="pill-badge lesson-status-badge" data-status-for="{{ les.lesson_id }}">Chưa học</span>
+          <h2><a href="{{ les.url | relative_url }}">{{ les.title }}</a></h2>
+          <p class="muted">{{ les.goal }}</p>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card"><p class="muted">Chưa có bài học nào cho môn này.</p></div>
+{% endif %}
+
+<script>
+  (function () {
+    var prog = {};
+    try { prog = JSON.parse(localStorage.getItem("martinsite-lesson-progress") || "{}"); }
+    catch (e) {}
+
+    document.querySelectorAll("[data-status-for]").forEach(function (badge) {
+      var id = badge.dataset.statusFor;
+      var item = prog[id];
+      if (!item) return;
+      badge.textContent = item.mastery === "strong" ? "Đã vững" : "Cần luyện thêm";
+    });
+  })();
+</script>
