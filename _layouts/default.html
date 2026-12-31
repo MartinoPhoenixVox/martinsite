@@ -55,6 +55,15 @@
     <script>
       (function () {
         var KEY = "martinsite-bookmarks";
+        var target = document.querySelector(".auto-bookmark-target");
+        if (!target) return;
+    
+        var url = target.dataset.bmUrl || window.location.pathname;
+        var title = target.dataset.bmTitle || document.title;
+        var type = target.dataset.bmType || "Trang";
+    
+        // Bỏ qua trang danh sách dấu trang để không tự lưu chính nó
+        if (/\/bookmarks\/?$/.test(url)) return;
     
         function loadBM() {
           try { return JSON.parse(localStorage.getItem(KEY) || "[]"); }
@@ -66,35 +75,17 @@
           catch (e) {}
         }
     
-        function syncBtn(btn, list) {
-          var url = btn.dataset.bmUrl;
-          var saved = list.some(function (it) { return it.url === url; });
-          btn.classList.toggle("is-active", saved);
-          btn.setAttribute("aria-pressed", saved ? "true" : "false");
-          btn.textContent = saved ? "★ Đã lưu dấu trang" : "☆ Lưu dấu trang";
-        }
-    
-        document.querySelectorAll(".bookmark-btn").forEach(function (btn) {
-          syncBtn(btn, loadBM());
-          btn.addEventListener("click", function () {
-            var list = loadBM();
-            var url = btn.dataset.bmUrl;
-            var idx = list.findIndex(function (it) { return it.url === url; });
-    
-            if (idx >= 0) {
-              list.splice(idx, 1);
-            } else {
-              list.unshift({
-                url: url,
-                title: btn.dataset.bmTitle || url,
-                type: btn.dataset.bmType || "Trang",
-                savedAt: new Date().toLocaleDateString("vi-VN")
-              });
-            }
-            saveBM(list);
-            syncBtn(btn, list);
-          });
+        var list = loadBM().filter(function (it) { return it.url !== url; });
+        list.unshift({
+          url: url,
+          title: title,
+          type: type,
+          savedAt: new Date().toLocaleDateString("vi-VN")
         });
+    
+        // Giới hạn 50 mục gần nhất để tránh đầy localStorage
+        if (list.length > 50) list = list.slice(0, 50);
+        saveBM(list);
       })();
     </script>
   </body>
