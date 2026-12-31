@@ -18,3 +18,5 @@
   url: /search/
 - name: Dấu trang
   url: /bookmarks/
+- name: Bài học
+  url: /lessons/
