@@ -801,3 +801,37 @@ summary:focus-visible {
   color: var(--ink);
   font: inherit;
 }
+
+.lesson-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.lesson-goal {
+  margin-top: 1rem;
+}
+
+.lesson-details {
+  margin-top: 0.85rem;
+}
+
+.exercise-box {
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.exercise-box:first-of-type {
+  border-top: 0;
+}
+
+.exercise-options,
+.font-size-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.ex-feedback {
+  margin-top: 0.6rem;
+}
