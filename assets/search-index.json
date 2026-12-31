@@ -85,4 +85,34 @@ layout: null
       }
     {% endfor %}
   {% endif %}
+  {% if site.courses %}
+    {% for course in site.courses %}
+      {% unless first %},{% endunless %}{% assign first = false %}
+      {
+        "type": "course",
+        "label": "Môn học",
+        "title": {{ course.title | jsonify }},
+        "summary": {{ course.description | jsonify }},
+        "category": {{ course.subject | default: "môn học" | jsonify }},
+        "status": "",
+        "url": {{ course.url | relative_url | jsonify }}
+      }
+    {% endfor %}
+  {% endif %}
+
+  {% if site.lessons %}
+    {% for les in site.lessons %}
+      {% unless first %},{% endunless %}{% assign first = false %}
+      {
+        "type": "lesson",
+        "label": "Bài học",
+        "title": {{ les.title | jsonify }},
+        "summary": {{ les.goal | default: les.excerpt | strip_html | truncate: 160 | jsonify }},
+        "category": {{ les.subject | default: "bài học" | jsonify }},
+        "status": "",
+        "url": {{ les.url | relative_url | jsonify }}
+      }
+    {% endfor %}
+  {% endif %}
+]
 ]
