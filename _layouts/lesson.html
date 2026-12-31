@@ -1,0 +1,191 @@
+---
+layout: default
+---
+
+<article class="lesson-article" style="font-size: calc(1rem * var(--lesson-font-scale, 1));">
+  <header class="page-head">
+    <span class="pill-badge">{{ page.subject }} · Bài {{ page.order }}</span>
+    <h1>{{ page.title }}</h1>
+
+    <div class="font-size-bar" role="group" aria-label="Điều chỉnh cỡ chữ">
+      <button type="button" class="btn btn-soft" data-font-scale="0.95">A-</button>
+      <button type="button" class="btn btn-soft" data-font-scale="1">A</button>
+      <button type="button" class="btn btn-soft" data-font-scale="1.15">A+</button>
+    </div>
+
+    <div class="card lesson-goal">
+      <strong>1. Mục tiêu bài học:</strong>
+      <p>{{ page.goal }}</p>
+    </div>
+  </header>
+
+  <section class="card home-section">
+    <h2>2. Nội dung ngắn</h2>
+    {{ content }}
+
+    {% if page.video_id %}
+      <div class="video-embed">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/{{ page.video_id }}?cc_load_policy=1"
+          title="{{ page.title | escape }}"
+          loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+      {% if page.captions %}
+        <details class="lesson-details">
+          <summary>Phụ đề / Tóm tắt lời thoại video</summary>
+          <p>{{ page.captions }}</p>
+        </details>
+      {% endif %}
+    {% endif %}
+  </section>
+
+  {% if page.recall_question %}
+    <section class="card home-section">
+      <h2>3. Câu hỏi gợi nhớ (chưa xem lại tài liệu)</h2>
+      <p>{{ page.recall_question }}</p>
+      <details class="lesson-details">
+        <summary>Tự kiểm tra ý chính sau khi đã trả lời</summary>
+        <p>{{ page.recall_answer }}</p>
+      </details>
+    </section>
+  {% endif %}
+
+  {% if page.exercises and page.exercises.size > 0 %}
+    <section class="card home-section">
+      <h2>4 &amp; 5. Bài tập áp dụng &amp; Phản hồi</h2>
+      {% for ex in page.exercises %}
+        <div class="exercise-box" data-ex-index="{{ forloop.index0 }}">
+          <span class="pill-badge">{{ ex.level | default: "Thực hành" }}</span>
+          <p><strong>{{ ex.prompt }}</strong></p>
+
+          {% if ex.options and ex.options.size > 0 %}
+            <div class="exercise-options">
+              {% for opt in ex.options %}
+                <button
+                  type="button"
+                  class="btn btn-soft ex-choice"
+                  data-correct="{% if forloop.index0 == ex.answer_index %}1{% else %}0{% endif %}"
+                >
+                  {{ opt }}
+                </button>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          <p class="ex-feedback muted" hidden></p>
+          <details class="lesson-details">
+            <summary>Giải thích &amp; gợi ý cách sửa</summary>
+            <p>{{ ex.explanation }}</p>
+            {% if ex.fix_hint %}<p class="muted">Gợi ý sửa: {{ ex.fix_hint }}</p>{% endif %}
+          </details>
+        </div>
+      {% endfor %}
+    </section>
+  {% endif %}
+
+  <section class="card home-section">
+    <h2>6 &amp; 7. Ôn tập cách quãng &amp; Tự đánh giá độ vững</h2>
+    <p class="muted">Chọn mức cảm nhận hiện tại (không chấm điểm, không tính chuỗi ngày):</p>
+    <div class="filter-bar">
+      <button type="button" class="btn btn-soft mastery-btn" data-mastery="needs_practice">Cần luyện thêm (ôn sau 1 ngày)</button>
+      <button type="button" class="btn btn-soft mastery-btn" data-mastery="strong">Đã vững (tăng dần lịch ôn)</button>
+    </div>
+    <p id="lesson-review-info" class="muted"></p>
+  </section>
+</article>
+
+<script>
+  (function () {
+    var KEY = "martinsite-lesson-progress";
+    var FONT_KEY = "martinsite-font-scale";
+    var INTERVALS = [1, 3, 7, 14, 30];
+    var lessonId = {{ page.lesson_id | jsonify }};
+    var meta = {
+      id: lessonId,
+      course: {{ page.course | jsonify }},
+      subject: {{ page.subject | jsonify }},
+      title: {{ page.title | jsonify }},
+      url: {{ page.url | relative_url | jsonify }}
+    };
+
+    function loadProg() {
+      try { return JSON.parse(localStorage.getItem(KEY) || "{}"); }
+      catch (e) { return {}; }
+    }
+    function saveProg(p) {
+      try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {}
+    }
+
+    var savedScale = 1;
+    try { savedScale = parseFloat(localStorage.getItem(FONT_KEY) || "1") || 1; } catch (e) {}
+    document.documentElement.style.setProperty("--lesson-font-scale", String(savedScale));
+
+    document.querySelectorAll("[data-font-scale]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var s = parseFloat(btn.dataset.fontScale) || 1;
+        document.documentElement.style.setProperty("--lesson-font-scale", String(s));
+        try { localStorage.setItem(FONT_KEY, String(s)); } catch (e) {}
+      });
+    });
+
+    var prog = loadProg();
+    var cur = prog[lessonId] || {
+      id: meta.id,
+      course: meta.course,
+      subject: meta.subject,
+      title: meta.title,
+      url: meta.url,
+      step: 0,
+      mastery: "needs_practice",
+      nextReview: Date.now() + 86400000
+    };
+    prog[lessonId] = cur;
+    saveProg(prog);
+
+    var infoEl = document.getElementById("lesson-review-info");
+    function renderInfo() {
+      var days = INTERVALS[Math.min(cur.step, INTERVALS.length - 1)];
+      var dateStr = new Date(cur.nextReview).toLocaleDateString("vi-VN");
+      infoEl.textContent =
+        "Trạng thái: " + (cur.mastery === "strong" ? "Đã vững" : "Cần luyện thêm") +
+        " · Nhịp ôn tiếp theo: sau " + days + " ngày (" + dateStr + ").";
+    }
+    renderInfo();
+
+    document.querySelectorAll(".exercise-box").forEach(function (box) {
+      var fb = box.querySelector(".ex-feedback");
+      var expl = box.querySelector("details");
+      box.querySelectorAll(".ex-choice").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var ok = btn.dataset.correct === "1";
+          fb.hidden = false;
+          fb.textContent = ok
+            ? "Đúng rồi! Bạn có thể mở phần Giải thích để củng cố thêm cách lập luận."
+            : "Chưa khớp. Hãy đọc phần Giải thích & gợi ý sửa bên dưới rồi thử lại.";
+          if (expl) expl.open = true;
+        });
+      });
+    });
+
+    document.querySelectorAll(".mastery-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var mode = btn.dataset.mastery;
+        cur.mastery = mode;
+        if (mode === "strong") {
+          cur.step = Math.min((cur.step || 0) + 1, INTERVALS.length - 1);
+        } else {
+          cur.step = 0;
+        }
+        var days = INTERVALS[cur.step];
+        cur.nextReview = Date.now() + days * 86400000;
+        var p = loadProg();
+        p[lessonId] = cur;
+        saveProg(p);
+        renderInfo();
+      });
+    });
+  })();
+</script>
