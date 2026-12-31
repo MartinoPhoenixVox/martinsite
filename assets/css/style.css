@@ -468,8 +468,8 @@ summary:focus-visible {
 }
 
 @media (min-width: 820px) {
-  .video-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .video-showcase .video-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
