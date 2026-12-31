@@ -2,6 +2,13 @@
 layout: default
 ---
 
+<div
+  class="auto-bookmark-target"
+  data-bm-url="{{ page.url | relative_url }}"
+  data-bm-title="{{ page.title | escape }}"
+  data-bm-type="Bài học"
+></div>
+
 <article class="lesson-article" style="font-size: calc(1rem * var(--lesson-font-scale, 1));">
   <header class="page-head">
     <span class="pill-badge">{{ page.subject }} · Bài {{ page.order }}</span>
