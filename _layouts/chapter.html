@@ -40,6 +40,13 @@ layout: default
     {% endif %}
   </header>
 
+  <div
+    class="auto-bookmark-target"
+    data-bm-url="{{ page.url | relative_url }}"
+    data-bm-title="{{ page.title | escape }}"
+    data-bm-type="Sách"
+  ></div>
+
   <div class="chapter-content">
     {{ content }}
   </div>
