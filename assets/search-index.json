@@ -115,4 +115,3 @@ layout: null
     {% endfor %}
   {% endif %}
 ]
-]
