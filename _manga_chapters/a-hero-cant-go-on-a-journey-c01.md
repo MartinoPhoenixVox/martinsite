@@ -4,7 +4,5 @@ title: Chương 1 — Mở đầu
 manga: a-hero-cant-go-on-a-journey
 order: 1
 date: 2018-10-02
-pages: []
+pages: [assets/img/manga/a-hero-cant-go-on-a-journey/c01/01.webp;assets/img/manga/a-hero-cant-go-on-a-journey/c01/02.webp;assets/img/manga/a-hero-cant-go-on-a-journey/c01/03.webp;assets/img/manga/a-hero-cant-go-on-a-journey/c01/04.webp]
 ---
-
-*(Thêm đường dẫn ảnh vào mảng `pages:` ở front matter khi bạn tải trang truyện lên `assets/img/manga/`.)*
