@@ -19,9 +19,9 @@ back_label: Trang chủ
     aria-label="Từ khóa tìm kiếm"
   >
   <select id="search-type" aria-label="Loại nội dung">
+    <option value="all">Tất cả loại</option>
     <option value="course">Môn học</option>
     <option value="lesson">Bài học</option>
-    <option value="all">Tất cả loại</option>
     <option value="video">Video</option>
     <option value="playlist">Playlist video</option>
     <option value="manga">Manga</option>
