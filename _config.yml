@@ -30,6 +30,12 @@ collections:
   projects:
     output: true
     permalink: /projects/:name/
+  courses:
+    output: true
+    permalink: /courses/:name/
+  lessons:
+    output: true
+    permalink: /lessons/:name/
 
 # Thiết lập layout mặc định để không phải khai báo lặp lại trong từng bài
 defaults:
@@ -58,6 +64,16 @@ defaults:
       type: "projects"
     values:
       layout: "project"
+  - scope:
+      path: ""
+      type: "courses"
+    values:
+      layout: "course_index"
+  - scope:
+      path: ""
+      type: "lessons"
+    values:
+      layout: "lesson"
 
 # Loại trừ các tệp không cần xuất ra website
 exclude:
