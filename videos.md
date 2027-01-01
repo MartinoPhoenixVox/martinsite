@@ -139,4 +139,76 @@ back_label: Trang chủ
               <button
                 type="button"
                 class="playlist-item-btn{% if forloop.first %} is-active{% endif %}"
-                data-video-src="{{ v_src | escape
+                data-video-src="{{ v_src | escape }}"
+                data-video-title="{{ v.title | escape }}"
+              >
+                <span class="pl-index">{{ forloop.index }}</span>
+                <span class="pl-title">{{ v.title }}</span>
+              </button>
+            </li>
+          {% endfor %}
+        </ul>
+      </article>
+    {% endfor %}
+  {% else %}
+    <p class="muted">Chưa có playlist nào trong <code>_data/playlists.yml</code>.</p>
+  {% endif %}
+</section>
+
+<script>
+  (function () {
+    function initVideosPage() {
+      // 1. Lọc Tất cả / Video lẻ / Playlist
+      var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".video-type-btn"));
+      var targets = Array.prototype.slice.call(document.querySelectorAll("[data-filter-type]"));
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var type = btn.getAttribute("data-type") || "all";
+          filterBtns.forEach(function (b) {
+            b.classList.toggle("is-active", b === btn);
+          });
+          targets.forEach(function (el) {
+            var elType = el.getAttribute("data-filter-type");
+            el.hidden = !(type === "all" || elType === type);
+          });
+        });
+      });
+
+      // 2. Chuyển tập trong Playlist
+      var players = Array.prototype.slice.call(document.querySelectorAll(".playlist-player"));
+      players.forEach(function (box) {
+        var iframe = box.querySelector(".playlist-iframe");
+        var currentLabel = box.querySelector(".playlist-current-title");
+        var buttons = Array.prototype.slice.call(box.querySelectorAll(".playlist-item-btn"));
+        if (!iframe || !buttons.length) return;
+
+        buttons.forEach(function (btn) {
+          btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            var src = (btn.getAttribute("data-video-src") || "").trim();
+            var title = btn.getAttribute("data-video-title") || "";
+            if (!src) return;
+
+            iframe.removeAttribute("loading");
+            iframe.setAttribute("src", src);
+            iframe.setAttribute("title", title);
+
+            if (currentLabel) {
+              currentLabel.textContent = "Đang chọn: " + title;
+            }
+            buttons.forEach(function (b) {
+              b.classList.toggle("is-active", b === btn);
+            });
+          });
+        });
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initVideosPage);
+    } else {
+      initVideosPage();
+    }
+  })();
+</script>
