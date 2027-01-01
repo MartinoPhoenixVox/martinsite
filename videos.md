@@ -40,27 +40,50 @@ back_label: Trang chủ
   <div class="video-showcase" data-filter-type="video">
     <article class="card video-featured">
       <div class="video-embed">
-        <iframe
-          src="https://www.youtube-nocookie.com/embed/{{ first_vid.id }}"
-          title="{{ first_vid.title | escape }}"
-          loading="lazy"
-          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-        ></iframe>
+        {% if vid.source == "drive" %}
+          {% assign embed_url = "https://drive.google.com/file/d/" | append: vid.id | append: "/preview" %}
+          {% assign open_url = "https://drive.google.com/file/d/" | append: vid.id | append: "/view" %}
+          {% assign open_label = "Mở trên Google Drive ↗" %}
+        {% else %}
+          {% assign embed_url = "https://www.youtube-nocookie.com/embed/" | append: vid.id %}
+          {% assign open_url = "https://www.youtube.com/watch?v=" | append: vid.id %}
+          {% assign open_label = "Mở trên YouTube ↗" %}
+        {% endif %}
+        
+        <div class="video-embed">
+          <iframe
+            src="{{ embed_url }}"
+            title="{{ vid.title | escape }}"
+            loading="lazy"
+            allow="autoplay; fullscreen"
+            allowfullscreen
+          ></iframe>
+        </div>
       </div>
       <div class="video-body">
         <span class="pill-badge">Nổi bật</span>
         <h2>{{ first_vid.title }}</h2>
         <p>{{ first_vid.description }}</p>
         <div class="video-actions">
-          <a
-            class="btn btn-soft"
-            href="https://www.youtube.com/watch?v={{ first_vid.id }}"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Mở trên YouTube ↗
-          </a>
+          {% if vid.source == "drive" %}
+            {% assign embed_url = "https://drive.google.com/file/d/" | append: vid.id | append: "/preview" %}
+            {% assign open_url = "https://drive.google.com/file/d/" | append: vid.id | append: "/view" %}
+            {% assign open_label = "Mở trên Google Drive ↗" %}
+          {% else %}
+            {% assign embed_url = "https://www.youtube-nocookie.com/embed/" | append: vid.id %}
+            {% assign open_url = "https://www.youtube.com/watch?v=" | append: vid.id %}
+            {% assign open_label = "Mở trên YouTube ↗" %}
+          {% endif %}
+          
+          <div class="video-embed">
+            <iframe
+              src="{{ embed_url }}"
+              title="{{ vid.title | escape }}"
+              loading="lazy"
+              allow="autoplay; fullscreen"
+              allowfullscreen
+            ></iframe>
+          </div>
         </div>
       </div>
     </article>
@@ -70,26 +93,49 @@ back_label: Trang chủ
         {% for vid in site.data.videos offset:1 %}
           <article class="card video-card">
             <div class="video-embed">
-              <iframe
-                src="https://www.youtube-nocookie.com/embed/{{ vid.id }}"
-                title="{{ vid.title | escape }}"
-                loading="lazy"
-                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-              ></iframe>
+              {% if vid.source == "drive" %}
+                {% assign embed_url = "https://drive.google.com/file/d/" | append: vid.id | append: "/preview" %}
+                {% assign open_url = "https://drive.google.com/file/d/" | append: vid.id | append: "/view" %}
+                {% assign open_label = "Mở trên Google Drive ↗" %}
+              {% else %}
+                {% assign embed_url = "https://www.youtube-nocookie.com/embed/" | append: vid.id %}
+                {% assign open_url = "https://www.youtube.com/watch?v=" | append: vid.id %}
+                {% assign open_label = "Mở trên YouTube ↗" %}
+              {% endif %}
+              
+              <div class="video-embed">
+                <iframe
+                  src="{{ embed_url }}"
+                  title="{{ vid.title | escape }}"
+                  loading="lazy"
+                  allow="autoplay; fullscreen"
+                  allowfullscreen
+                ></iframe>
+              </div>
             </div>
             <div class="video-body">
               <h2>{{ vid.title }}</h2>
               <p>{{ vid.description }}</p>
               <div class="video-actions">
-                <a
-                  class="btn btn-soft"
-                  href="https://www.youtube.com/watch?v={{ vid.id }}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Mở trên YouTube ↗
-                </a>
+                {% if vid.source == "drive" %}
+                  {% assign embed_url = "https://drive.google.com/file/d/" | append: vid.id | append: "/preview" %}
+                  {% assign open_url = "https://drive.google.com/file/d/" | append: vid.id | append: "/view" %}
+                  {% assign open_label = "Mở trên Google Drive ↗" %}
+                {% else %}
+                  {% assign embed_url = "https://www.youtube-nocookie.com/embed/" | append: vid.id %}
+                  {% assign open_url = "https://www.youtube.com/watch?v=" | append: vid.id %}
+                  {% assign open_label = "Mở trên YouTube ↗" %}
+                {% endif %}
+                
+                <div class="video-embed">
+                  <iframe
+                    src="{{ embed_url }}"
+                    title="{{ vid.title | escape }}"
+                    loading="lazy"
+                    allow="autoplay; fullscreen"
+                    allowfullscreen
+                  ></iframe>
+                </div>
               </div>
             </div>
           </article>
@@ -111,14 +157,25 @@ back_label: Trang chủ
       <article class="card playlist-player" data-playlist="{{ pl.id }}">
         <div class="playlist-stage">
           <div class="video-embed">
-            <iframe
-              class="playlist-iframe"
-              src="https://www.youtube-nocookie.com/embed/{{ first_pl_vid.id }}"
-              title="{{ first_pl_vid.title | default: pl.title | escape }}"
-              loading="lazy"
-              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-            ></iframe>
+            {% if vid.source == "drive" %}
+              {% assign embed_url = "https://drive.google.com/file/d/" | append: vid.id | append: "/preview" %}
+              {% assign open_url = "https://drive.google.com/file/d/" | append: vid.id | append: "/view" %}
+              {% assign open_label = "Mở trên Google Drive ↗" %}
+            {% else %}
+              {% assign embed_url = "https://www.youtube-nocookie.com/embed/" | append: vid.id %}
+              {% assign open_url = "https://www.youtube.com/watch?v=" | append: vid.id %}
+              {% assign open_label = "Mở trên YouTube ↗" %}
+            {% endif %}
+            
+            <div class="video-embed">
+              <iframe
+                src="{{ embed_url }}"
+                title="{{ vid.title | escape }}"
+                loading="lazy"
+                allow="autoplay; fullscreen"
+                allowfullscreen
+              ></iframe>
+            </div>
           </div>
           <div class="video-body">
             <span class="pill-badge">Playlist</span>
