@@ -65,25 +65,14 @@ back_label: Trang chủ
         <h2>{{ first_vid.title }}</h2>
         <p>{{ first_vid.description }}</p>
         <div class="video-actions">
-          {% if vid.source == "drive" %}
-            {% assign embed_url = "https://drive.google.com/file/d/" | append: vid.id | append: "/preview" %}
-            {% assign open_url = "https://drive.google.com/file/d/" | append: vid.id | append: "/view" %}
-            {% assign open_label = "Mở trên Google Drive ↗" %}
-          {% else %}
-            {% assign embed_url = "https://www.youtube-nocookie.com/embed/" | append: vid.id %}
-            {% assign open_url = "https://www.youtube.com/watch?v=" | append: vid.id %}
-            {% assign open_label = "Mở trên YouTube ↗" %}
-          {% endif %}
-          
-          <div class="video-embed">
-            <iframe
-              src="{{ embed_url }}"
-              title="{{ vid.title | escape }}"
-              loading="lazy"
-              allow="autoplay; fullscreen"
-              allowfullscreen
-            ></iframe>
-          </div>
+          <a
+            class="btn btn-soft"
+            href="{{ open_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ open_label }}
+          </a>
         </div>
       </div>
     </article>
@@ -117,25 +106,14 @@ back_label: Trang chủ
               <h2>{{ vid.title }}</h2>
               <p>{{ vid.description }}</p>
               <div class="video-actions">
-                {% if vid.source == "drive" %}
-                  {% assign embed_url = "https://drive.google.com/file/d/" | append: vid.id | append: "/preview" %}
-                  {% assign open_url = "https://drive.google.com/file/d/" | append: vid.id | append: "/view" %}
-                  {% assign open_label = "Mở trên Google Drive ↗" %}
-                {% else %}
-                  {% assign embed_url = "https://www.youtube-nocookie.com/embed/" | append: vid.id %}
-                  {% assign open_url = "https://www.youtube.com/watch?v=" | append: vid.id %}
-                  {% assign open_label = "Mở trên YouTube ↗" %}
-                {% endif %}
-                
-                <div class="video-embed">
-                  <iframe
-                    src="{{ embed_url }}"
-                    title="{{ vid.title | escape }}"
-                    loading="lazy"
-                    allow="autoplay; fullscreen"
-                    allowfullscreen
-                  ></iframe>
-                </div>
+                <a
+                  class="btn btn-soft"
+                  href="{{ open_url }}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {{ open_label }}
+                </a>
               </div>
             </div>
           </article>
