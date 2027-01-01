@@ -1,22 +1,29 @@
-- id: PLxxxxxxxxxxxx
-  title: Playlist mẫu — Nhạc & Vlog
-  description: Thay id bằng Playlist ID thật của YouTube (thường bắt đầu bằng PL...).
-  category: vlog
+- id: PLdM751AKK4aNhU4O6aJ6JTq9bLvwirnHT
+  title: NGÔN NGỮ YÊU THƯƠNG
+  description: tose Yuki là một sinh viên đại học bị khiếm thính. Thế giới của cô đã bị bao phủ bởi sự im lặng kể từ khi sinh ra. Cô rất hiếm khi giao tiếp với người ngoài, ngoại trừ người bạn thân của mình là Fujishiro Rin. Một ngày nọ, trên tàu điện, cô gặp một anh chàng tóc bạch kim và biết đa ngôn ngữ tên là Itsuomi Nagi, một người bạn của Rin. Không như những người khác, Itsuomi tỏ ra rất bình thường trước khiếm khuyết của Yuki, và điều này đã khiến Yuki rất cảm động. Sau khi chia tay, tình cảm của cô với Itsuomi bắt đầu lớn dần. Một thế giới mới đã mở ra cho cả Yuki và Itsuomi khi họ bắt đầu tìm hiểu về cuộc sống của nhau.
+  category: anime
   videos:
-    - id: ID_VIDEO_1
-      title: Tập 1 — Mở đầu
-    - id: ID_VIDEO_2
-      title: Tập 2 — Hậu trường
-    - id: ID_VIDEO_3
-      title: Tập 3 — Tổng kết
-- id: PLyyyyyyyyyyyy
-  title: Playlist mẫu — Devlog & Game
-  description: Danh sách phát ghi lại quá trình làm dự án và prototype game.
-  category: devlog
-  videos:
-    - id: ID_VIDEO_1
-      title: Tập 1 — Mở đầu
-    - id: ID_VIDEO_2
-      title: Tập 2 — Hậu trường
-    - id: ID_VIDEO_3
-      title: Tập 3 — Tổng kết
+    - id: UL3zgIDUaVY
+      title: Tập 1
+    - id: -T6uvlKbSrE
+      title: Tập 2
+    - id: EUWmstfE5YQ
+      title: Tập 3
+    - id: BD-8JPBCSEc
+      title: Tập 4
+    - id: c_InDJ7AVA8
+      title: Tập 5
+    - id: yJx6KCCm6a0
+      title: Tập 6
+    - id: -pmbsF1Wcog
+      title: Tập 7
+    - id: qkx3I3X0_Lw
+      title: Tập 8
+    - id: b5VsEV5Sh6s
+      title: Tập 9
+    - id: b5VsEV5Sh6s
+      title: Tập 10
+    - id: i9lnQxT2G-I
+      title: Tập 11
+    - id: kDDwS-dL-Nk
+      title: Tập 12
