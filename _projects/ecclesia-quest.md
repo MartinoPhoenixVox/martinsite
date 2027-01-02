@@ -8,8 +8,8 @@ tech: [Godot Engine, HTML5, WebAssembly]
 genre: RPG / Narrative
 platforms: [Web, Desktop]
 team: MartinoPhoenixVox
-demo_url: https://martinophoenixvox.github.io/martinsite/games/ecclesia-quest/
-repo_url: https://github.com/MartinoPhoenixVox/martinsite
+demo_url: /play/?game=ecclesia-quest
+repo_url: https://martinophoenixvox.itch.io/ecclesia-quest
 ---
 
 ## Giới thiệu
