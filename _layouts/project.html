@@ -50,11 +50,18 @@ layout: default
     {% if page.demo_url %}
       {% if page.demo_url contains "http" %}
         {% assign demo_href = page.demo_url %}
+        {% assign is_external = true %}
       {% else %}
         {% assign demo_href = page.demo_url | relative_url %}
+        {% assign is_external = false %}
       {% endif %}
-      <a class="btn btn-soft" href="{{ demo_href }}" target="_blank" rel="noopener noreferrer">
-        Chơi bản demo ↗
+    
+      <a
+        class="btn btn-soft"
+        href="{{ demo_href }}"
+        {% if is_external %}target="_blank" rel="noopener noreferrer"{% endif %}
+      >
+        Chơi bản demo{% if is_external %} ↗{% endif %}
       </a>
     {% endif %}
     {% if page.repo_url %}
