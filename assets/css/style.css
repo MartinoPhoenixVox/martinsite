@@ -835,3 +835,31 @@ summary:focus-visible {
 .ex-feedback {
   margin-top: 0.6rem;
 }
+
+.game-stage-card {
+  padding: 1rem;
+}
+
+.game-frame-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 360px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #141013;
+}
+
+.game-frame-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-frame-wrap {
+    scroll-behavior: auto;
+  }
+}
