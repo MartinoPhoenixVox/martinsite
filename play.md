@@ -32,8 +32,8 @@ back_label: Về Dự án
     var GAMES = {
       "ecclesia-quest": {
         title: "Ecclesia Quest",
-        desc: "Game 2D RPG / Gacha ngoại tuyến (Godot Web).",
-        url: "https://YOUR-ITCH-OR-HOST-URL/ecclesia-quest/"
+        desc: "Game 2D RPG / Gacha (Godot Web).",
+        url: "https://itch.io/embed/5899033"
       }
     };
 
