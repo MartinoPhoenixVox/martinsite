@@ -33,7 +33,7 @@ back_label: Về Dự án
       "ecclesia-quest": {
         title: "Ecclesia Quest",
         desc: "Game 2D RPG / Gacha (Godot Web).",
-        embedUrl: "https://itch.io/embed-upload/5899033/hatch?path=%2F",
+        embedUrl: "https://itch.io/embed/5899033",
         pageUrl: "[https://YOUR-USERNAME.itch.io/ecclesia-quest](https://martinophoenixvox.itch.io/ecclesia-quest)"
       }
     };
