@@ -33,7 +33,8 @@ back_label: Về Dự án
       "ecclesia-quest": {
         title: "Ecclesia Quest",
         desc: "Game 2D RPG / Gacha (Godot Web).",
-        url: "https://itch.io/embed/5899033"
+        embedUrl: "https://itch.io/embed-upload/5899033/hatch?path=%2F",
+        pageUrl: "[https://YOUR-USERNAME.itch.io/ecclesia-quest](https://martinophoenixvox.itch.io/ecclesia-quest)"
       }
     };
 
@@ -45,16 +46,18 @@ back_label: Về Dự án
     document.getElementById("game-desc").textContent = g.desc;
 
     var iframe = document.getElementById("game-iframe");
-    iframe.src = g.url;
+    iframe.src = g.embedUrl;
     iframe.title = g.title;
 
     var ext = document.getElementById("btn-external");
-    ext.href = g.url;
+    if (ext) ext.href = g.pageUrl;
 
     var fsBtn = document.getElementById("btn-fullscreen");
-    fsBtn.addEventListener("click", function () {
-      var wrap = document.querySelector(".game-frame-wrap");
-      if (wrap && wrap.requestFullscreen) wrap.requestFullscreen();
-    });
+    if (fsBtn) {
+      fsBtn.addEventListener("click", function () {
+        var wrap = document.querySelector(".game-frame-wrap");
+        if (wrap && wrap.requestFullscreen) wrap.requestFullscreen();
+      });
+    }
   })();
 </script>
