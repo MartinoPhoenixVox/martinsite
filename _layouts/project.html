@@ -48,7 +48,14 @@ layout: default
 
   <div class="project-links">
     {% if page.demo_url %}
-      <a class="btn" href="{{ page.demo_url }}" target="_blank" rel="noopener noreferrer">Bản demo ↗</a>
+      {% if page.demo_url contains "http" %}
+        {% assign demo_href = page.demo_url %}
+      {% else %}
+        {% assign demo_href = page.demo_url | relative_url %}
+      {% endif %}
+      <a class="btn btn-soft" href="{{ demo_href }}" target="_blank" rel="noopener noreferrer">
+        Chơi bản demo ↗
+      </a>
     {% endif %}
     {% if page.repo_url %}
       <a class="btn btn-soft" href="{{ page.repo_url }}" target="_blank" rel="noopener noreferrer">Repository ↗</a>
